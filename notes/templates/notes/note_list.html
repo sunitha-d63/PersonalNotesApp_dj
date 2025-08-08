@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Your Notes</h1>
+  {% if notes %}
+    <ul class="list-group">
+      {% for note in notes %}
+        <li class="list-group-item">
+          <h5>{{ note.title }}</h5>
+          <p>{{ note.content|linebreaks }}</p>
+          <small>By: {{ note.owner.username }}</small>
+          <div class="mt-2">
+            <a href="{% url 'note-update' note.pk %}" class="btn btn-primary btn-sm">Edit</a>
+            <a href="{% url 'note-delete' note.pk %}" class="btn btn-danger btn-sm">Delete</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No notes found.</p>
+  {% endif %}
+{% endblock %}
